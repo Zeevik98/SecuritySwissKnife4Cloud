@@ -1,4 +1,4 @@
-AWSTemplateFormatVersion: '2010-09-01'
+AWSTemplateFormatVersion: '2010-09-09'
 Description: 'Forensics Lambda Infrastructure Setup'
 
 Parameters:
@@ -12,6 +12,7 @@ Resources:
   ForensicsBucket:
     Type: 'AWS::S3::Bucket'
     DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
     Properties:
       BucketName: !Sub '${AWS::StackName}-forensics-bucket'
       VersioningConfiguration:
@@ -91,7 +92,6 @@ Resources:
               - Effect: Allow
                 Action:
                   - 's3:PutObject'
-                  - 's3:PutObjectVersion'
                 Resource: !Sub '${ForensicsBucket.Arn}/*'
               
               # SNS Permissions
